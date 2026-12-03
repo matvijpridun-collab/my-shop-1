@@ -1,22 +1,41 @@
 <template>
-    <div class="product-car">
+    <div class="product-card">
         <img :src="image" :alt="name" class = "product-image" />
         <h2>{{ name }}</h2>
-        <p>{{ description }}</p>
+        <p v-if="description">{{ description }}</p>
         <p class="price">{{ price }} грн</p>
-        <button class="by-button">Купити</button>
+        <button class="by-button" type="button" @click="handleAddToCart">
+            Купити
+        </button>
     </div>
 </template>
 
 <script>
-export default{
-    props:{
+import { inject } from 'vue';
+
+export default {
+    props: {
         name: String,
         description: String,
         price: Number,
         image: String
-    }
+    },
+    setup(props) {
+        const addToCart = inject('addToCart', () => {});
 
+        function handleAddToCart() {
+            addToCart({
+                name: props.name,
+                description: props.description,
+                price: props.price,
+                image: props.image,
+            });
+        }
+
+        return {
+            handleAddToCart,
+        };
+    },
 };
 </script>
 

@@ -23,7 +23,7 @@ const routes = [
 ];
 
 const router = createRouter({
-    history: createWebHistory('/my-shop/'), // Вказуємо базовий шлях для GitHub Pages
+    history: createWebHistory(process.env.NODE_ENV === "production" ? "/my-shop/" : "/"),
     routes,
 });
 
