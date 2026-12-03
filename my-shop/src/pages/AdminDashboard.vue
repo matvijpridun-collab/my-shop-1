@@ -7,19 +7,13 @@
 
         <main>
             <router-view />
-            <ManagerCart />
         </main>
     </div>
 </template>
 
 <script>
-import ManagerCart from '@/components/ManagerCart.vue';
-
 export default{
     name:'AdminDeshboard',
-    components: {
-        ManagerCart,
-    },
 };
 </script>
 
