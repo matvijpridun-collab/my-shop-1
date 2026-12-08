@@ -33,7 +33,7 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
     .cart {
         width: 100%;
         max-width: 700px;
@@ -91,21 +91,30 @@ export default {
         background: #dc3545;
         color: #fff;
         cursor: pointer;
-        transition: border-color 0.5s ease, box-shadow 0.2s ease;
+        transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
 
     .remove-button:hover {
-        border-color: #b02a37;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        transform: scale(1.05);
+        background: #c82333;
+        box-shadow: 0 4px 10px rgba(176, 42, 55, 0.3);
+        transform: translateY(-2px) scale(1.03);
     }
 
     .remove-button:active {
-        background: #b02a37;
-        border-color: #851a2a;
-        box-shadow: none;
-        
-       
+        background: #a71d2a;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        transform: translateY(0) scale(0.97);
+    }
+
+    .remove-button:focus-visible {
+        outline: 3px solid rgba(220, 53, 69, 0.35);
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .remove-button {
+            transition: none;
+        }
     }
 
     .cart-total {
